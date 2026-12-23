@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens as RGB triplets so Tailwind can apply alpha. */
+:root {
+  --bg: 247 248 250;
+  --surface: 255 255 255;
+  --sunken: 241 243 246;
+  --line: 226 230 236;
+  --ink: 27 31 42;
+  --muted: 100 108 122;
+  --brand: 26 115 232;
+  --brand-soft: 232 240 254;
+  --brand-ink: 255 255 255;
+  --ok: 24 128 56;
+  --ok-soft: 230 244 234;
+  --warn: 176 96 0;
+  --warn-soft: 254 243 224;
+  --danger: 197 34 31;
+  --danger-soft: 252 232 230;
+  color-scheme: light;
+}
+.dark {
+  --bg: 15 17 22;
+  --surface: 24 27 34;
+  --sunken: 31 35 44;
+  --line: 45 50 62;
+  --ink: 232 234 240;
+  --muted: 148 156 171;
+  --brand: 138 180 248;
+  --brand-soft: 31 46 71;
+  --brand-ink: 15 17 22;
+  --ok: 129 201 149;
+  --ok-soft: 25 50 35;
+  --warn: 253 214 99;
+  --warn-soft: 56 44 20;
+  --danger: 242 139 130;
+  --danger-soft: 62 30 30;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-bg; }
+  h1, h2, h3 { @apply tracking-tight; }
+}
+
+@layer components {
+  .num { @apply font-mono tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
